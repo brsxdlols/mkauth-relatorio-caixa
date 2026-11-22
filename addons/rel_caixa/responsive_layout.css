@@ -199,3 +199,12 @@
 #rc-caixa .rc-payment-history { display: inline; padding: 0; border: 0; background: transparent; color: #059669; font: inherit; font-weight: 500; text-align: left; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
 #rc-caixa .rc-payment-history:hover { text-decoration: underline; }
 #rc-caixa .rc-payment-history:focus-visible { outline: 2px solid #1685d1; outline-offset: 3px; }
+
+/* Keep monetary totals intact on narrow phones. */
+@media screen and (max-width:900px) {
+ html#rc-caixa-page #rc-caixa .stat-value { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+}
+@media screen and (max-width:480px) {
+ html#rc-caixa-page #rc-caixa .stats-bar,
+ html#rc-caixa-page #rc-caixa #content-financeiro .rc-cash-stats { grid-template-columns: minmax(0,1fr); }
+}
