@@ -953,6 +953,8 @@ $manifestVersion = $Manifest->{'version'} ?? '';
 <link href="responsive_layout.css?v=<?php echo rawurlencode($manifestVersion.'-'.filemtime(__DIR__.'/responsive_layout.css')); ?>" rel="stylesheet" type="text/css" />
 
 <style id="rc-billing-return-style">#rc-caixa .rc-page-header .rc-header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#rc-caixa .rc-page-header .rc-billing-back{display:inline-flex;align-items:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:6px 10px;font-size:12px;line-height:1.4;text-decoration:none;white-space:nowrap}#rc-caixa .rc-page-header .rc-billing-back:hover{background:rgba(255,255,255,.2)}#rc-caixa .rc-page-header .rc-billing-back:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:600px){#rc-caixa .rc-page-header{flex-wrap:wrap}}</style>
+
+<style id="rc-billing-breadcrumb-style">#rc-caixa .rc-page-header .rc-billing-crumb{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}#rc-caixa .rc-page-header .rc-billing-crumb:hover{text-decoration:underline}#rc-caixa .rc-page-header .rc-billing-crumb:focus-visible{outline:2px solid #fff;outline-offset:3px}#rc-caixa .rc-page-header .rc-crumb-separator{color:rgba(255,255,255,.65);margin:0 10px}</style>
 </head>
 
 <script>
@@ -1144,7 +1146,7 @@ $manifestVersion = $Manifest->{'version'} ?? '';
     <script src="relatorio_print.js?v=<?php echo rawurlencode($manifestVersion.'-'.filemtime(__DIR__.'/relatorio_print.js')); ?>"></script>
 
     <div class="container" id="rc-caixa">
-        <header class="rc-page-header"><div><span class="rc-eyebrow">ADDON</span><h1>Relatório de Caixa</h1></div><div class="rc-header-actions"><?php if(is_file(__DIR__.'/../graf_faturamento/index.php')){ ?><a class="rc-billing-back" href="/admin/addons/graf_faturamento/">← Voltar ao Faturamento</a><?php } ?><span class="rc-app-badge">v<?php echo htmlspecialchars($manifestVersion, ENT_QUOTES, 'UTF-8'); ?></span></div></header>
+        <header class="rc-page-header"><div><span class="rc-eyebrow">ADDON</span><?php if(is_file(__DIR__.'/../graf_faturamento/index.php')){ ?><a class="rc-billing-crumb" href="/admin/addons/graf_faturamento/">Faturamento</a><span class="rc-crumb-separator" aria-hidden="true">/</span><?php } ?><h1>Relatório de Caixa</h1></div><div class="rc-header-actions"><?php if(is_file(__DIR__.'/../graf_faturamento/index.php')){ ?><a class="rc-billing-back" href="/admin/addons/graf_faturamento/">← Voltar ao Faturamento</a><?php } ?><span class="rc-app-badge">v<?php echo htmlspecialchars($manifestVersion, ENT_QUOTES, 'UTF-8'); ?></span></div></header>
 
         <!-- TABS -->
         <div class="tabs-container">
