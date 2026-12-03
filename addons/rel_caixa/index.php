@@ -1144,7 +1144,7 @@ $manifestVersion = $Manifest->{'version'} ?? '';
     <script src="relatorio_print.js?v=<?php echo rawurlencode($manifestVersion.'-'.filemtime(__DIR__.'/relatorio_print.js')); ?>"></script>
 
     <div class="container" id="rc-caixa">
-        <header class="rc-page-header"><div><span class="rc-eyebrow">ADDON</span><h1>Relatório de Caixa</h1></div><div class="rc-header-actions"><a class="rc-billing-back" href="/admin/addons/graf_faturamento/">← Voltar ao Faturamento</a><span class="rc-app-badge">v<?php echo htmlspecialchars($manifestVersion, ENT_QUOTES, 'UTF-8'); ?></span></div></header>
+        <header class="rc-page-header"><div><span class="rc-eyebrow">ADDON</span><h1>Relatório de Caixa</h1></div><div class="rc-header-actions"><?php if(is_file(__DIR__.'/../graf_faturamento/index.php')){ ?><a class="rc-billing-back" href="/admin/addons/graf_faturamento/">← Voltar ao Faturamento</a><?php } ?><span class="rc-app-badge">v<?php echo htmlspecialchars($manifestVersion, ENT_QUOTES, 'UTF-8'); ?></span></div></header>
 
         <!-- TABS -->
         <div class="tabs-container">
