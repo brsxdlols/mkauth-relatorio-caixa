@@ -1,3 +1,10 @@
+# 3.7.24 — 2026-12-11
+
+- Corrige demora/504 da conferência completa: substitui a subconsulta correlacionada com REGEXP por uma leitura sequencial do histórico, sem buffer integral.
+- Mantém a procura de entradas em qualquer data, múltiplos IDs no mesmo histórico, títulos pagos do período e os valores originais. Não altera dados financeiros nem cria índices/tabelas em produção.
+- Evita varrer o caixa quando não há títulos pagos e encerra a busca ao localizar todos os vínculos. Falhas de leitura deixam a conferência indisponível, sem declarar ausência de divergências.
+- Regressões cobrem IDs semelhantes, acentos, datas, múltiplos vínculos, validação de período e liberação do cursor.
+
 # 3.7.23 — 2026-11-21
 
 - Histórico do lançamento também abre o modal de pagamento, com acesso pelo teclado.

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/conferencia_lib.php';
 // Conferência somente leitura. Os resumos usam o período inteiro, sem o filtro de cliente.
 function rc_escape($value) { return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'); }
 function rc_cents($value) {
@@ -62,7 +63,7 @@ try {
         }
     }
     // Procura vínculo em todo o caixa para não acusar um lançamento feito em outra data.
-    $rc_missing = rc_query($link, "SELECT l.id,l.login,l.valorpag FROM sis_lanc l WHERE l.status = 'pago' AND l.deltitulo = 0 AND l.datapag >= '$rc_from' AND l.datapag < '$rc_until' AND NOT EXISTS (SELECT 1 FROM sis_caixa c WHERE c.entrada > 0 AND CONVERT(c.historico USING utf8mb4) COLLATE utf8mb4_unicode_ci REGEXP CONVERT(CONCAT('t[ií]tulo[^0-9]{0,30}',l.id,'([^0-9]|$)') USING utf8mb4) COLLATE utf8mb4_unicode_ci)");
+    $rc_missing = rc_conference_missing($link,$rc_from,$rc_until);
     foreach ($rc_missing as $rc_title) $rc_alerts[] = array('Pago sem entrada identificada', $rc_title['id'], $rc_title['login'], 'Nenhuma entrada vinculada pelo ID no histórico. Conferir lançamentos manuais e formato do histórico.', rc_money(rc_cents($rc_title['valorpag'])));
 } catch (Throwable $rc_exception) {
     $rc_error = true;
